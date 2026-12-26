@@ -1,6 +1,6 @@
 import { state } from "../state/store.js";
 import { getSupabaseClient } from "../lib/supabase.js";
-import { storageKey } from "../lib/config.js";
+import { DEFAULT_SCHOOL_IDENTITY, storageKey } from "../lib/config.js";
 import { isStudentActive } from "./permissions.js";
 import {
   computeStudentReportData,
@@ -137,14 +137,14 @@ export function getDefaultLedgerConfig({ tahunPelajaran, semester, kelas } = {})
     semester: normalizeSemesterKey(semester),
     kelas: cleanKelas,
     rank_basis: "rata_rata",
-    school_label: (school.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase(),
+    school_label: (school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase(),
     kelas_label: prettyKelas || cleanKelas,
     nama_kepsek: sig.namaKepsek || school.namaKepsek || "",
     nip_kepsek: sig.nipKepsek || school.nipKepsek || "",
     jabatan_wali: cleanKelas ? `Wali ${prettyKelas}` : "Wali Kelas",
     nama_wali: sig.namaGuru || "",
     nip_wali: sig.nipGuru || "",
-    tempat_cetak: sig.tempatCetak || school.schoolCity || "Banda Aceh",
+    tempat_cetak: sig.tempatCetak || school.schoolCity || DEFAULT_SCHOOL_IDENTITY.schoolCity,
     tanggal_cetak_iso: new Date().toISOString().slice(0, 10),
     print_meta_json: {},
     updated_by: "",

@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { escapeHtml, formatIndonesianFullDate, formatScoreNumber, showToast, formatSemesterDisplayLabel, sanitizeRichHtml, sanitizeUrl } from "../utils/formatters.js";
 import { getResolvedPrintSignatureContext } from "../services/printIdentityService.js";
@@ -32,9 +33,9 @@ function buildOfficialKopHtml() {
   const s = state.settings.school || {};
   return `
     <div style="text-align:center; border-bottom: 3px double #0f172a; padding-bottom: 8px; margin-bottom: 14px;">
-      <div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">${escapeHtml(s.govLine1 || "PEMERINTAH KOTA BANDA ACEH")}</div>
-      <div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">${escapeHtml(s.govLine2 || "DINAS PENDIDIKAN DAN KEBUDAYAAN")}</div>
-      <div style="font-size:14pt; font-weight:bold; text-transform:uppercase; margin-top:2px;">${escapeHtml(s.schoolName || "SD NEGERI 40 BANDA ACEH")}</div>
+      <div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">${escapeHtml(s.govLine1 || DEFAULT_SCHOOL_IDENTITY.govLine1)}</div>
+      <div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">${escapeHtml(s.govLine2 || DEFAULT_SCHOOL_IDENTITY.govLine2)}</div>
+      <div style="font-size:14pt; font-weight:bold; text-transform:uppercase; margin-top:2px;">${escapeHtml(s.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName)}</div>
       <div style="font-size:9pt; margin-top:2px;">${escapeHtml(s.schoolAddress || "")}</div>
     </div>
   `;
@@ -408,7 +409,7 @@ export function buildDocumentPreviewSheetHtml() {
         <div style="text-align:center; font-weight:bold; font-size:10.5pt;">SEMESTER ${escapeHtml(semTitle)}</div>
         <div style="text-align:center; font-weight:bold; font-size:10.5pt; margin-bottom:10px;">TAHUN PELAJARAN ${escapeHtml(tahunPelajaran)}</div>
         <div style="font-size:9.5pt; margin-bottom:8px; line-height:1.5;">
-          <div><strong>SEKOLAH</strong> : ${escapeHtml(config.school_label || "SD NEGERI 40 BANDA ACEH")}</div>
+          <div><strong>SEKOLAH</strong> : ${escapeHtml(config.school_label || DEFAULT_SCHOOL_IDENTITY.schoolName)}</div>
           <div><strong>Kelas</strong> : ${escapeHtml(config.kelas_label || kelas)}</div>
         </div>
         <table style="width:100%; border-collapse:collapse; font-size:8pt;">
@@ -473,7 +474,7 @@ export function buildDocumentPreviewSheetHtml() {
             <div>NIP. ${escapeHtml(config.nip_kepsek || "-")}</div>
           </div>
           <div style="text-align:right;">
-            <div>${escapeHtml(config.tempat_cetak || "Banda Aceh")}, ${escapeHtml(tglLabel)}</div>
+            <div>${escapeHtml(config.tempat_cetak || DEFAULT_SCHOOL_IDENTITY.schoolCity)}, ${escapeHtml(tglLabel)}</div>
             <div>${escapeHtml(config.jabatan_wali || `Wali ${config.kelas_label || kelas}`)}</div>
             <div style="height:48px;"></div>
             <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(config.nama_wali || "______________________")}</div>
@@ -508,7 +509,7 @@ export function buildDocumentPreviewSheetHtml() {
         <div style="text-align:center; font-weight:bold; font-size:12pt;">LAPORAN HASIL BELAJAR MURID</div>
         <div style="text-align:center; font-weight:bold; font-size:10.5pt; margin-bottom:10px;">TAHUN PELAJARAN ${escapeHtml(tahunPelajaran)} — SEMESTER ${escapeHtml(semTitle)}</div>
         <div style="display:flex; justify-content:space-between; gap:12px; font-size:9pt; margin-bottom:10px;">
-          <div><strong>NAMA SEKOLAH</strong> : ${escapeHtml((state.settings.school?.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase())}</div>
+          <div><strong>NAMA SEKOLAH</strong> : ${escapeHtml((state.settings.school?.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase())}</div>
           <div><strong>MATA PELAJARAN</strong> : ${escapeHtml((mapel || "-").toUpperCase())}</div>
           <div><strong>FASE / KELAS</strong> : ${escapeHtml(faseLabel)} / ${escapeHtml(kelas || "-")}</div>
         </div>

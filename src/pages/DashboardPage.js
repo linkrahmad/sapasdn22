@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { escapeHtml, formatIndonesianFullDate, getTodayIso, getTeacherExtraProfile } from "../utils/formatters.js";
 import { normalizeTahunPelajaran, normalizeSemester, derivePeriodFromDate, getEffectivePrintPeriod } from "../utils/reportKeys.js";
@@ -24,7 +25,7 @@ export function renderDashboardPage() {
   const prof = state.session?.profile || {};
   const admin = isAdminUser(prof);
   const roleDisplay = admin ? "Administrator Sekolah" : String(prof.jenis_guru || "Guru").trim();
-  const schoolName = state.settings.school?.schoolName || "SD NEGERI 40 BANDA ACEH";
+  const schoolName = state.settings.school?.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName;
 
   const allowedClasses = getAllowedClasses();
   const allowedSubjects = getAllowedSubjects().filter((s) => s !== "LAINNYA (ISI MANUAL)");

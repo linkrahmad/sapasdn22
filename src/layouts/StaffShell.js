@@ -1,4 +1,4 @@
-import { COPYRIGHT_TEXT, storageKey } from "../lib/config.js";
+import { COPYRIGHT_TEXT, DEFAULT_SCHOOL_IDENTITY, storageKey } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { escapeHtml, renderSapaLogoBadge, getProfileInitials, getTeacherExtraProfile, showToast } from "../utils/formatters.js";
 import { collectDynamicAcademicYears, isValidTahunPelajaranFormat, normalizeTahunPelajaran } from "../utils/reportKeys.js";
@@ -123,7 +123,7 @@ export function renderStaffShell(mainContentHtml) {
       : String(prof.jenis_guru || "Guru").trim();
   const initials = getProfileInitials(prof.nama_lengkap);
   const avatarUrl = getTeacherExtraProfile(prof).fotoUrl;
-  const schoolName = state.settings.school?.schoolName || "SD NEGERI 40 BANDA ACEH";
+  const schoolName = state.settings.school?.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName;
 
   const navItems = getNavItemsForProfile(prof);
   const { parent: activeParent, child: activeChild } = resolveActiveNavInfo(navItems, state.activeMenu);

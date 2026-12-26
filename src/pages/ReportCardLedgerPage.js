@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { escapeHtml, showToast, formatIndonesianFullDate } from "../utils/formatters.js";
@@ -429,7 +430,7 @@ export function renderReportLedgerPage() {
             <div>NIP. ${escapeHtml(cfg.nip_kepsek || "-")}</div>
           </div>
           <div class="sm:text-right">
-            <div>${escapeHtml(cfg.tempat_cetak || "Banda Aceh")}, ${escapeHtml(tglCetakLabel)}</div>
+            <div>${escapeHtml(cfg.tempat_cetak || DEFAULT_SCHOOL_IDENTITY.schoolCity)}, ${escapeHtml(tglCetakLabel)}</div>
             <div class="font-bold">${escapeHtml(cfg.jabatan_wali || `Wali ${cfg.kelas_label || kelas}`)}</div>
             <div class="h-14"></div>
             <div class="font-extrabold underline">${escapeHtml(cfg.nama_wali || "______________________")}</div>

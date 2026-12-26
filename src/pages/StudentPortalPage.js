@@ -1,4 +1,4 @@
-import { MAX_EXAM_VIOLATIONS, storageKey } from "../lib/config.js";
+import { DEFAULT_SCHOOL_IDENTITY, MAX_EXAM_VIOLATIONS, storageKey } from "../lib/config.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { state, triggerRender } from "../state/store.js";
 import {
@@ -921,7 +921,7 @@ export function renderStudentPortalPage() {
   }
 
   const stu = state.session?.student || {};
-  const schoolName = state.settings.school?.schoolName || "SD NEGERI 40 BANDA ACEH";
+  const schoolName = state.settings.school?.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName;
   const kelasClean = String(stu.kelas || "").replace(/^kelas\s+/i, "").trim();
   const jkLabel = String(stu.jenis_kelamin || "L").toUpperCase() === "P" ? "Perempuan" : "Laki-laki";
   const initials = getProfileInitials(stu.nama_lengkap);

@@ -1,3 +1,4 @@
+import { storageKey } from "../lib/config.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { state, triggerRender } from "../state/store.js";
 import { escapeHtml, generateRandomToken, showToast } from "../utils/formatters.js";
@@ -88,10 +89,10 @@ function cleanupDeletedStudentLocalCaches(deletedIds = []) {
   const idSet = new Set(deletedIds.map((id) => String(id)));
   deletedIds.forEach((id) => {
     setLocalStudentIdentityFallback(id, { nisn: "", nis: "" });
-    setLocalEntityActive("sapa_inactive_students_v1", id, true);
+    setLocalEntityActive(storageKey("inactive_students_v1"), id, true);
   });
   try {
-    const raw = localStorage.getItem("sapa_student_identity_fallback_v1");
+    const raw = localStorage.getItem(storageKey("student_identity_fallback_v1"));
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object") {
@@ -102,7 +103,7 @@ function cleanupDeletedStudentLocalCaches(deletedIds = []) {
             changed = true;
           }
         });
-        if (changed) localStorage.setItem("sapa_student_identity_fallback_v1", JSON.stringify(parsed));
+        if (changed) localStorage.setItem(storageKey("student_identity_fallback_v1"), JSON.stringify(parsed));
       }
     }
   } catch (_) {}
@@ -1262,7 +1263,7 @@ export function bindStudentsEvents() {
           await supabaseClient.from("students").update({ is_active: next }).eq("id", stu.id);
         } catch (_) {}
       }
-      setLocalEntityActive("sapa_inactive_students_v1", stu.id, next);
+      setLocalEntityActive(storageKey("inactive_students_v1"), stu.id, next);
       stu.is_active = next;
       triggerRender();
       showToast(`Akun murid ${stu.nama_lengkap} ${next ? "diaktifkan" : "dinonaktifkan"}.`, "success");

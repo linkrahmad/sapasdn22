@@ -1,4 +1,4 @@
-import { storageKey } from "../lib/config.js";
+import { DEFAULT_SCHOOL_IDENTITY, storageKey } from "../lib/config.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { state } from "../state/store.js";
 import { getTodayIso, formatIndonesianFullDate } from "../utils/formatters.js";
@@ -13,7 +13,7 @@ export function getDefaultPrintIdentityForProfile(prof) {
     jabatanKepsek: "Kepala Sekolah",
     namaKepsek: school.namaKepsek || "",
     nipKepsek: school.nipKepsek || "",
-    tempatCetak: school.schoolCity || "Banda Aceh",
+    tempatCetak: school.schoolCity || DEFAULT_SCHOOL_IDENTITY.schoolCity,
     tanggalCetakIso: getTodayIso(),
     jabatanGuru: jabatanDefault,
     namaGuru: prof?.nama_lengkap || "",

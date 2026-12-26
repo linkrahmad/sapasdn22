@@ -103,7 +103,7 @@ export function renderLoginPage() {
           </div>
 
           <div class="relative z-10 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-amber-300">© 2026 SAPA — Rahmad, S.Pd.</span>
+            <span class="font-semibold text-amber-300">${escapeHtml(COPYRIGHT_TEXT)}</span>
             <span class="text-blue-300/80">Kurikulum Merdeka</span>
           </div>
         </div>
@@ -176,7 +176,7 @@ export function renderLoginPage() {
                       <i data-lucide="mail" class="w-4 h-4"></i>
                     </span>
                     <input type="text" id="input-staff-email" required autocomplete="username"
-                      placeholder="Contoh: sd40bna@gmail.com atau NIP"
+                      placeholder="Contoh: admin.sdn22@sapa.com atau NIP"
                       class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/10 text-sm text-slate-900 outline-none transition" />
                   </div>
                 </div>

@@ -269,7 +269,7 @@ export function bindSubjectsEvents() {
           await supabaseClient.from("subjects").update({ is_active: next }).eq("id", sub.id);
         } catch (_) {}
       }
-      setLocalEntityActive("sapa_inactive_subjects_v1", sub.id, next);
+      setLocalEntityActive(storageKey("inactive_subjects_v1"), sub.id, next);
       sub.is_active = next;
       triggerRender();
       showToast(`Mata pelajaran ${sub.nama_mapel} ${next ? "diaktifkan" : "dinonaktifkan"}.`, "success");

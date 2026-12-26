@@ -338,7 +338,7 @@ export async function buildBackupPayload(selectedModuleKeys, backupType = "full"
       },
       class_kktp: state.settings?.classKktp || {},
       report_weights: state.settings?.reportWeights || { rapor: 50, guru: 50 },
-      print_identity: readLocalJsonSafe("sapa_print_identity_v1", null)
+      print_identity: readLocalJsonSafe(storageKey("print_identity_v1"), null)
     };
   }
   if (keys.includes("classes")) {

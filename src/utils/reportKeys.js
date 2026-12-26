@@ -1,3 +1,5 @@
+import { storageKey } from "../lib/config.js";
+
 /**
  * Helper normalisasi kunci kanonik bersama antara "Laporan Hasil Belajar Murid" dan "Rekap Nilai Rapor".
  * Memastikan tahun pelajaran, semester ('GANJIL' / 'GENAP'), kelas, mata pelajaran, dan murid
@@ -306,7 +308,7 @@ export function matchesCanonicalMapel(a, b, subjectsMaster = []) {
   return ka.key === kb.key;
 }
 
-const STUDENT_IDENTITY_FALLBACK_KEY = "sapa_student_identity_fallback_v1";
+const STUDENT_IDENTITY_FALLBACK_KEY = storageKey("student_identity_fallback_v1");
 
 export function normalizeAssessmentCategoryKey(jenisSumatif) {
   const raw = String(jenisSumatif || "")

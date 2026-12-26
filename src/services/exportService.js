@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY } from "../lib/config.js";
 import { state } from "../state/store.js";
 import { formatScoreNumber, formatIndonesianFullDate, showToast, formatSemesterDisplayLabel } from "../utils/formatters.js";
 import { getAllowedClasses, isStudentActive } from "../utils/permissions.js";
@@ -39,9 +40,9 @@ export function exportStyledTableExcel({ title, subtitle, headers, rows, filenam
   }
   const s = state.settings.school || {};
   const aoa = [
-    [String(s.govLine1 || "PEMERINTAH KOTA BANDA ACEH").toUpperCase()],
-    [String(s.govLine2 || "DINAS PENDIDIKAN DAN KEBUDAYAAN").toUpperCase()],
-    [String(s.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase()],
+    [String(s.govLine1 || DEFAULT_SCHOOL_IDENTITY.govLine1).toUpperCase()],
+    [String(s.govLine2 || DEFAULT_SCHOOL_IDENTITY.govLine2).toUpperCase()],
+    [String(s.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase()],
     [String(s.schoolAddress || "")],
     [],
     [String(title || "LAPORAN SAPA").toUpperCase()],
@@ -283,10 +284,10 @@ export function exportTableToPdf({ title, subtitle, headers, rows, filename, ori
 
   doc.setFont("times", "bold");
   doc.setFontSize(11);
-  doc.text(school.govLine1 || "PEMERINTAH KOTA BANDA ACEH", doc.internal.pageSize.getWidth() / 2, 12, { align: "center" });
-  doc.text(school.govLine2 || "DINAS PENDIDIKAN DAN KEBUDAYAAN", doc.internal.pageSize.getWidth() / 2, 17, { align: "center" });
+  doc.text(school.govLine1 || DEFAULT_SCHOOL_IDENTITY.govLine1, doc.internal.pageSize.getWidth() / 2, 12, { align: "center" });
+  doc.text(school.govLine2 || DEFAULT_SCHOOL_IDENTITY.govLine2, doc.internal.pageSize.getWidth() / 2, 17, { align: "center" });
   doc.setFontSize(13);
-  doc.text(school.schoolName || "SD NEGERI 40 BANDA ACEH", doc.internal.pageSize.getWidth() / 2, 23, { align: "center" });
+  doc.text(school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName, doc.internal.pageSize.getWidth() / 2, 23, { align: "center" });
   doc.setFont("times", "normal");
   doc.setFontSize(9);
   doc.text(school.schoolAddress || "", doc.internal.pageSize.getWidth() / 2, 28, { align: "center" });
@@ -418,7 +419,7 @@ export function exportSasRekapExcel(sasData) {
 
   const aoa = [
     ["REKAP NILAI SUMATIF AKHIR SEMESTER"],
-    [school.schoolName || "SD NEGERI 40 BANDA ACEH"],
+    [school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName],
     [`KELAS : ${kelas}`],
     [`SEMESTER : ${formatSemesterDisplayLabel(semester)}`],
     [`TAHUN PELAJARAN : ${tahunPelajaran}`],
@@ -511,7 +512,7 @@ export function exportSasRekapPdf(sasData) {
   doc.setFontSize(12);
   doc.text("REKAP NILAI SUMATIF AKHIR SEMESTER", pageW / 2, 13, { align: "center" });
   doc.setFontSize(10);
-  doc.text(school.schoolName || "SD NEGERI 40 BANDA ACEH", pageW / 2, 18, { align: "center" });
+  doc.text(school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName, pageW / 2, 18, { align: "center" });
 
   doc.setFont("times", "normal");
   doc.setFontSize(9.5);
@@ -674,7 +675,7 @@ export async function exportSasRekapDocx(sasData) {
         },
         children: [
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "REKAP NILAI SUMATIF AKHIR SEMESTER", bold: true, size: 24 })] }),
-          new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: school.schoolName || "SD NEGERI 40 BANDA ACEH", bold: true, size: 20 })] }),
+          new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName, bold: true, size: 20 })] }),
           new Paragraph({ children: [new TextRun({ text: `KELAS : ${kelas}   |   SEMESTER : ${formatSemesterDisplayLabel(semester)}   |   TAHUN PELAJARAN : ${tahunPelajaran}`, size: 18 })] }),
           new Paragraph({ children: [new TextRun({ text: `KKTP : ${kktpConfig.kktp} (Butuh Intervensi: ${kktpConfig.butuhMin}-${kktpConfig.butuhMax}, Berkembang: ${kktpConfig.berkMin}-${kktpConfig.berkMax}, Layak: ${kktpConfig.layakMin}-${kktpConfig.layakMax}, Mahir: ${kktpConfig.mahirMin}-${kktpConfig.mahirMax})`, size: 16 })] }),
           new Paragraph({ text: "" }),
@@ -983,7 +984,7 @@ export async function exportStudentReportExcel(input, options = {}) {
   r2[0] = `TAHUN PELAJARAN ${tahunPelajaran} — SEMESTER ${semTitle}`;
   const r3 = emptyRow();
   const r4 = emptyRow();
-  r4[0] = `NAMA SEKOLAH : ${(school.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase()}`;
+  r4[0] = `NAMA SEKOLAH : ${(school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase()}`;
   const r5 = emptyRow();
   r5[0] = `MATA PELAJARAN : ${(mapel || "-").toUpperCase()}`;
   const r6 = emptyRow();
@@ -1282,7 +1283,7 @@ export function exportStudentReportPdf(input) {
 
   doc.setFont("times", "normal");
   doc.setFontSize(9);
-  doc.text(`NAMA SEKOLAH : ${(school.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase()}`, 14, 24);
+  doc.text(`NAMA SEKOLAH : ${(school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase()}`, 14, 24);
   doc.text(`MATA PELAJARAN : ${(mapel || "-").toUpperCase()}`, pageW / 2, 24, { align: "center" });
   doc.text(`FASE / KELAS : ${faseLabel} / ${kelas || "-"}`, pageW - 14, 24, { align: "right" });
 
@@ -1541,7 +1542,7 @@ export async function exportStudentReportDocx(input) {
         children: [
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "LAPORAN HASIL BELAJAR MURID", bold: true, size: 24, font: "Times New Roman" })] }),
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `TAHUN PELAJARAN ${tahunPelajaran} — SEMESTER ${semTitle}`, bold: true, size: 20, font: "Times New Roman" })] }),
-          new Paragraph({ children: [new TextRun({ text: `NAMA SEKOLAH : ${(school.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase()}   |   MATA PELAJARAN : ${mapel}   |   FASE / KELAS : ${faseLabel} / ${kelas}`, size: 18, font: "Times New Roman" })] }),
+          new Paragraph({ children: [new TextRun({ text: `NAMA SEKOLAH : ${(school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase()}   |   MATA PELAJARAN : ${mapel}   |   FASE / KELAS : ${faseLabel} / ${kelas}`, size: 18, font: "Times New Roman" })] }),
           new Paragraph({ text: "" }),
           new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [hWeight, h1, h2, ...dataRows, avgRow] }),
           new Paragraph({ text: "" }),
@@ -1748,7 +1749,7 @@ export async function exportReportLedgerExcel(input, options = {}) {
   const r4 = emptyRow();
   const r5 = emptyRow();
   r5[0] = "SEKOLAH";
-  r5[2] = `: ${config.school_label || "SD NEGERI 40 BANDA ACEH"}`;
+  r5[2] = `: ${config.school_label || DEFAULT_SCHOOL_IDENTITY.schoolName}`;
   const r6 = emptyRow();
   r6[0] = "Kelas";
   r6[2] = `: ${config.kelas_label || kelas}`;
@@ -1859,7 +1860,7 @@ export async function exportReportLedgerExcel(input, options = {}) {
   aoa.push(emptyRow());
   const sigTop = emptyRow();
   sigTop[1] = "Mengetahui,";
-  sigTop[Math.max(subLastColIdx, jumColIdx - 1)] = `${config.tempat_cetak || "Banda Aceh"}, ${tglLabel}`;
+  sigTop[Math.max(subLastColIdx, jumColIdx - 1)] = `${config.tempat_cetak || DEFAULT_SCHOOL_IDENTITY.schoolCity}, ${tglLabel}`;
   aoa.push(sigTop);
 
   const sigRole = emptyRow();
@@ -1993,7 +1994,7 @@ export function exportReportLedgerPdf(input) {
 
   doc.setFont("times", "normal");
   doc.setFontSize(9);
-  doc.text(`SEKOLAH : ${config.school_label || "SD NEGERI 40 BANDA ACEH"}`, 14, 29);
+  doc.text(`SEKOLAH : ${config.school_label || DEFAULT_SCHOOL_IDENTITY.schoolName}`, 14, 29);
   doc.text(`Kelas : ${config.kelas_label || kelas}`, 14, 34);
 
   const subCount = Math.max(1, subjectCols.length);
@@ -2086,7 +2087,7 @@ export function exportReportLedgerPdf(input) {
   doc.setFont("times", "normal");
   doc.text(`NIP. ${config.nip_kepsek || "-"}`, 20, curY + 22);
 
-  doc.text(`${config.tempat_cetak || "Banda Aceh"}, ${tglLabel}`, rightX, curY);
+  doc.text(`${config.tempat_cetak || DEFAULT_SCHOOL_IDENTITY.schoolCity}, ${tglLabel}`, rightX, curY);
   doc.text(config.jabatan_wali || `Wali ${config.kelas_label || kelas}`, rightX, curY + 4);
   doc.setFont("times", "bold");
   doc.text(config.nama_wali || "______________________", rightX, curY + 18);
@@ -2225,11 +2226,11 @@ export async function exportReportLedgerDocx(input) {
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "LEGER NILAI RAPOR MURID", bold: true, size: 24, font: "Times New Roman" })] }),
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `SEMESTER ${semTitle}`, bold: true, size: 20, font: "Times New Roman" })] }),
           new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `TAHUN PELAJARAN ${tahunPelajaran}`, bold: true, size: 20, font: "Times New Roman" })] }),
-          new Paragraph({ children: [new TextRun({ text: `SEKOLAH : ${config.school_label || "SD NEGERI 40 BANDA ACEH"}   |   Kelas : ${config.kelas_label || kelas}`, size: 18, font: "Times New Roman" })] }),
+          new Paragraph({ children: [new TextRun({ text: `SEKOLAH : ${config.school_label || DEFAULT_SCHOOL_IDENTITY.schoolName}   |   Kelas : ${config.kelas_label || kelas}`, size: 18, font: "Times New Roman" })] }),
           new Paragraph({ text: "" }),
           new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [h1, h2, h3, ...dataRows, fRow] }),
           new Paragraph({ text: "" }),
-          new Paragraph({ children: [new TextRun({ text: `${config.tempat_cetak || "Banda Aceh"}, ${tglLabel} | ${config.jabatan_wali || `Wali ${config.kelas_label || kelas}`}: ${config.nama_wali || "-"} (NIP. ${config.nip_wali || "-"})`, size: 17, font: "Times New Roman" })] }),
+          new Paragraph({ children: [new TextRun({ text: `${config.tempat_cetak || DEFAULT_SCHOOL_IDENTITY.schoolCity}, ${tglLabel} | ${config.jabatan_wali || `Wali ${config.kelas_label || kelas}`}: ${config.nama_wali || "-"} (NIP. ${config.nip_wali || "-"})`, size: 17, font: "Times New Roman" })] }),
           new Paragraph({ children: [new TextRun({ text: `Kepala Sekolah: ${config.nama_kepsek || "-"} (NIP. ${config.nip_kepsek || "-"})`, size: 17, font: "Times New Roman" })] })
         ]
       }

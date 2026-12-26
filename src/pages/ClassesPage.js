@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY, storageKey } from "../lib/config.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { state, triggerRender } from "../state/store.js";
 import { escapeHtml, showToast } from "../utils/formatters.js";
@@ -5,7 +6,7 @@ import { isClassActive, setLocalEntityActive } from "../utils/permissions.js";
 import { fetchAllData } from "../services/dataService.js";
 
 export function renderClassesPage() {
-  const schoolName = state.settings.school?.schoolName || "SD NEGERI 40 BANDA ACEH";
+  const schoolName = state.settings.school?.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName;
   return `
     <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
       <div class="sapa-sticky-inner flex flex-wrap items-center justify-between gap-3">
@@ -126,7 +127,7 @@ export function bindClassesEvents() {
           await supabaseClient.from("classes").update({ is_active: next }).eq("id", cls.id);
         } catch (_) {}
       }
-      setLocalEntityActive("sapa_inactive_classes_v1", cls.id, next);
+      setLocalEntityActive(storageKey("inactive_classes_v1"), cls.id, next);
       cls.is_active = next;
       triggerRender();
       showToast(`Kelas ${cls.nama_kelas} ${next ? "diaktifkan" : "dinonaktifkan"}.`, "success");

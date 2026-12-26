@@ -1,6 +1,9 @@
+import { APP_BASE_PATH } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { isAdminUser, isKepalaSekolah } from "../utils/permissions.js";
 import { showToast } from "../utils/formatters.js";
+
+const BASE_PREFIX = String(APP_BASE_PATH || "/").replace(/\/+$/, "");
 
 /**
  * Peta Clean URL untuk setiap menu & submenu SAPA (History API, tanpa #).
@@ -56,6 +59,14 @@ const NORMALIZED_PATH_TO_ROUTE = (() => {
 export function normalizePathname(rawPathname) {
   let clean = String(rawPathname || "/").trim().toLowerCase();
   clean = clean.replace(/\/{2,}/g, "/");
+  if (BASE_PREFIX) {
+    const baseLower = BASE_PREFIX.toLowerCase();
+    if (clean === baseLower) {
+      clean = "/";
+    } else if (clean.startsWith(`${baseLower}/`)) {
+      clean = clean.slice(baseLower.length) || "/";
+    }
+  }
   if (!clean.startsWith("/")) clean = `/${clean}`;
   if (clean.length > 1) clean = clean.replace(/\/+$/, "");
   return clean || "/";
@@ -77,7 +88,11 @@ export function getPathForMenu(menuId) {
 export function syncBrowserUrl(targetPath, { replace = false } = {}) {
   if (typeof window === "undefined" || !window.history || typeof window.history.pushState !== "function") return;
   try {
-    const desired = String(targetPath || "/");
+    let desired = String(targetPath || "/");
+    if (!desired.startsWith("/")) desired = `/${desired}`;
+    if (BASE_PREFIX && desired !== BASE_PREFIX && !desired.startsWith(`${BASE_PREFIX}/`)) {
+      desired = `${BASE_PREFIX}${desired}`;
+    }
     const current = window.location.pathname || "/";
     if (current === desired && !window.location.search) return;
     if (replace) {

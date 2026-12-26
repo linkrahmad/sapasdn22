@@ -1,3 +1,4 @@
+import { DEFAULT_SCHOOL_IDENTITY } from "../lib/config.js";
 import { state, triggerRender } from "../state/store.js";
 import { getSupabaseClient } from "../lib/supabase.js";
 import { navigateTo as routerNavigateTo } from "../router/navigation.js";
@@ -418,7 +419,7 @@ export function renderStudentReportPage() {
           <div class="text-sm sm:text-base font-extrabold tracking-wide text-slate-900 uppercase">LAPORAN HASIL BELAJAR MURID</div>
           <div class="text-xs sm:text-sm font-bold text-slate-800 uppercase">TAHUN PELAJARAN ${escapeHtml(tahun)} — SEMESTER ${escapeHtml(normalizeSemesterTitle(semester))}</div>
           <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1 text-left text-[11px] sm:text-xs font-semibold text-slate-700 pt-2">
-            <div><span class="text-slate-500">NAMA SEKOLAH :</span> <span class="font-bold text-slate-900">${escapeHtml((school.schoolName || "SD NEGERI 40 BANDA ACEH").toUpperCase())}</span></div>
+            <div><span class="text-slate-500">NAMA SEKOLAH :</span> <span class="font-bold text-slate-900">${escapeHtml((school.schoolName || DEFAULT_SCHOOL_IDENTITY.schoolName).toUpperCase())}</span></div>
             <div class="sm:text-center"><span class="text-slate-500">MATA PELAJARAN :</span> <span class="font-bold text-slate-900">${escapeHtml((mapel || "-").toUpperCase())}</span></div>
             <div class="sm:text-right"><span class="text-slate-500">FASE / KELAS :</span> <span class="font-bold text-slate-900">${escapeHtml(faseLabel)} / ${escapeHtml(kelas || "-")}</span></div>
           </div>

@@ -1,12 +1,12 @@
 // Konfigurasi Supabase, Identitas Sekolah Default, dan Konstanta SAPA
 export const IS_PREVIEW = false;
 
-export const SUPABASE_URL = "https://unpsxerznelknlryoxhe.supabase.co";
-export const SUPABASE_ANON_KEY = "sb_publishable_q0Eklbtfz-OQWc563JorhA_y-BUnirQ";
+export const SUPABASE_URL = "https://lkxyadfggkghhtroqwtk.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_anYTCA3r-eJ_cV8PtzUHKA_sOXCxHZk";
 
-export const STORAGE_PREFIX = "sapa_sdn22_";
-export const CHANNEL_PREFIX = "sapa-sdn22-";
-export const APP_BASE_PATH = "/";
+export const STORAGE_PREFIX = "sapa_sdn22bna_";
+export const CHANNEL_PREFIX = "sapa-sdn22bna-";
+export const APP_BASE_PATH = "/sapasdn22/";
 
 export function appAssetUrl(relativePath) {
   const base = APP_BASE_PATH.endsWith("/") ? APP_BASE_PATH : `${APP_BASE_PATH}/`;
@@ -26,13 +26,13 @@ export const DEFAULT_SCHOOL_IDENTITY = {
   govLine1: "PEMERINTAH KOTA BANDA ACEH",
   govLine2: "DINAS PENDIDIKAN DAN KEBUDAYAAN",
   schoolName: "SD NEGERI 22 BANDA ACEH",
-  schoolAddress: "Jl. Nyak Adam Kamil III, Neusu Jaya, Kec. Baiturrahman, Kota Banda Aceh",
+  schoolAddress: "Jl. Nyak Adam Kamil III, Neusu Jaya, Kecamatan Baiturrahman, Kota Banda Aceh, Provinsi Aceh",
   schoolCity: "Banda Aceh",
   maxImageSizeMB: 2,
   namaKepsek: "",
   nipKepsek: "",
   tahunPelajaran: "2026/2027",
-  semesterAktif: "GANJIL"
+  semesterAktif: "GENAP"
 };
 
 export const COPYRIGHT_TEXT = "© 2026 SAPA — Rahmad, S.Pd.";

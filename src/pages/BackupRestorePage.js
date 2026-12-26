@@ -129,7 +129,7 @@ function renderBackupTabHtml(br, liveCounts, totalLiveRecords, logs) {
             </p>
             <div class="p-3 rounded-xl bg-white/80 border border-blue-200/70 text-[11px] text-slate-600 space-y-1">
               <div><strong>Format:</strong> <span class="font-mono">SAPA_BACKUP_V1 (.json)</span></div>
-              <div><strong>Nama File Otomatis:</strong> <span class="font-mono">SAPA_FullBackup_SDN40BNA_YYYY-MM-DD_HH-mm.json</span></div>
+              <div><strong>Nama File Otomatis:</strong> <span class="font-mono">SAPA_FullBackup_SDN22BNA_YYYY-MM-DD_HH-mm.json</span></div>
             </div>
           </div>
 
